@@ -1,0 +1,31 @@
+{
+  "projeto": "Nome do App",
+  "etapa_atual": "ETAPA_0_CONTRATO",
+  "viewports_obrigatorios": ["360px", "768px", "1440px"],
+  "mecanicas_ativadas": [],
+  "rotas": [
+    {
+      "caminho": "/",
+      "titulo": "Tela Principal",
+      "status": "PENDENTE",
+      "evidencia": ""
+    }
+  ],
+  "fatias_verticais": [
+    {
+      "id": "F1",
+      "nome": "Fundacao e App Shell",
+      "acoes_obrigatorias": ["navegacao_desktop_mobile", "tema_claro_escuro"],
+      "estados_obrigatorios": ["loading", "empty", "error", "success", "persistencia_f5"],
+      "status": "PENDENTE",
+      "chave_1_mecanica": "PENDENTE",
+      "chave_2_auditor_cego": "PENDENTE",
+      "evidencia": ""
+    }
+  ],
+  "auditoria_cega": {
+    "rodadas": 0,
+    "bloqueadores_abertos": [],
+    "veredito": "PENDENTE"
+  }
+}

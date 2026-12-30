@@ -10,10 +10,10 @@ Escolha o modo operacional certo da skill conforme o gargalo da tela (estes são
 
 Use antes de editar código para mapear falhas concretas em vez de mexer por gosto pessoal:
 
-- Inventarie inconsistências de espaçamento, tipografia fora de escala, alinhamento quebrado e elementos órfãos.
-- Verifique contraste WCAG AA: mínimo `4.5:1` para texto normal e `3:1` para texto grande (`>= 24px` normal ou `>= 18.66px` bold), ícones funcionais e bordas de inputs.
+- Inventarie inconsistências de espaçamento, tipografia fora de escala, alinhamento quebrado, elementos órfãos e violações de DRY (cores literais fora dos tokens globais ou componentes duplicados).
+- Verifique contraste WCAG 2.2 AA: mínimo `4.5:1` para texto normal e `3:1` para texto grande (`>= 24px` normal ou `>= 18.66px` bold), ícones funcionais e bordas de inputs, além de **Focus Not Obscured (`2.4.11`)**, **Dragging Movements Alternative (`2.5.7`)** e **Target Size Minimum (`2.5.8`)**.
 - Cheque semântica e acessibilidade: `<button>` para ações no app vs `<a>` com `href` para navegação, link `Skip to content` no topo, `aria-label` obrigatório em botões só com ícone, hierarquia sequencial de headings (`h1` -> `h2` -> `h3` sem pular níveis), `aria-live` (`polite` ou `assertive`) em feedback dinâmico e retorno de foco ao gatilho ao fechar modais e popovers.
-- Confirme ergonomia de ações e estados: ações destrutivas separadas e nunca com foco padrão; ação primária à direita inferior de diálogos e formulários com cancelar à esquerda; skeletons espelhando a geometria final (zero CLS); nenhuma tela sem saída (todo estado vazio ou erro oferece próxima ação).
+- Confirme disciplina cromática e ergonomia: proporção `60-30-10` sem vícios de cor de IA (sem gradiente roxo/azul gratuito nem acento vazando em botões secundários); ações destrutivas separadas e nunca com foco padrão; ação primária à direita inferior de diálogos e formulários com cancelar à esquerda; skeletons espelhando a geometria final (zero CLS); nenhuma tela sem saída.
 - Verifique estados faltantes: hover, focus-visible, disabled, erro, vazio e carregamento.
 - Teste quebra de layout em `360px`, `768px` e `1440px`, buscando overflow horizontal e textos cortados sem tratamento.
 
@@ -57,7 +57,7 @@ Use quando a interface funciona, mas parece um template genérico sem personalid
 
 Use quando a interface grita demais (cores saturadas em excesso, bordas pesadas, sombras agressivas ou badges disputando atenção):
 
-- Reduza saturação de superfícies secundárias e substitua bordas sólidas duras por transparência calibrada (`--border-subtle`).
+- Reduza saturação de superfícies secundárias, restaure a proporção `60-30-10` e substitua bordas sólidas duras por transparência calibrada (`--border-subtle`).
 - Remova animações contínuas desnecessárias (pulsos, brilhos e gradientes animados) que competem com o conteúdo principal.
 - Rebaixe metadados e rótulos auxiliares para `--text-secondary` ou `--text-muted` para devolver respiro à leitura.
 
@@ -67,7 +67,7 @@ Use antes de liberar telas críticas para produção:
 
 - Teste textos extremamente longos (nomes, e-mails, títulos sem espaço) com `min-w-0`, `truncate` ou `break-words`.
 - Valide dados ausentes, listas com 0 itens, listas com 1.000 itens, falhas de rede com ação de tentar novamente e duplo clique em botões de envio (estado `pending` / `disabled`).
-- Confirme que modais travam o foco interno (focus trap), fecham com `Escape` e devolvem o foco ao elemento que os abriu.
+- Confirme que modais e drawers travam o foco interno (`focus trap`), selam o fundo com o atributo nativo `inert`, fecham com `Escape` e devolvem o foco ao elemento que os abriu.
 
 **Formulários acessíveis e validação:**
 
@@ -80,7 +80,7 @@ Use antes de liberar telas críticas para produção:
 
 **Higiene de segurança DOM no cliente:**
 
-- Proíba `innerHTML`, `outerHTML` e `dangerouslySetInnerHTML` com conteúdo dinâmico sem sanitização explícita (ex.: DOMPurify).
+- Proíba `innerHTML`, `outerHTML` e `dangerouslySetInnerHTML` com conteúdo dinâmico sem sanitização explícita (`DOMPurify`, `Sanitizer API / setHTML()` ou `Trusted Types`).
 - Valide protocolos antes de injetar URLs vindas de usuários ou APIs em `href` e `src`, bloqueando `javascript:` e `data:` maliciosos.
 - Exija `rel="noopener noreferrer"` em todo link externo com `target="_blank"`.
 
